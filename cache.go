@@ -20,23 +20,4 @@ var (
 	cacheMutex sync.Mutex
 )
 
-func getQuery(expr string) (*xpath.Expr, error) {
-	if DisableSelectorCache || SelectorCacheMaxEntries <= 0 {
-		return xpath.Compile(expr)
-	}
-	cacheOnce.Do(func() {
-		cache = lru.New(SelectorCacheMaxEntries)
-	})
-	cacheMutex.Lock()
-	defer cacheMutex.Unlock()
-	if v, ok := cache.Get(expr); ok {
-		return v.(*xpath.Expr), nil
-	}
-	v, err := xpath.Compile(expr)
-	if err != nil {
-		return nil, err
-	}
-	cache.Add(expr, v)
-	return v, nil
-
-}
+func getQuery(expr string) (*xpath.Expr, error) { _ = "STUB: not implemented"; return nil, nil }
